@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقدير أسعار العقارات</title>
+<meta name="claude:search" content="موقع عربي لتقدير سعر العقار في السعودية: يختار المستخدم المدينة والحي ونوع العقار وتصنيفه والمساحة من قوائم منسدلة مأخوذة من بيانات الصفقات، ثم يضغط زر التقدير فيحصل على سعر متوقع واحد مع صفقات مشابهة. يشبه تقرير تقييم عقاري بألوان خضراء ورملية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a valuation tool for buyers, clear and trustworthy
+   IDEA an official property valuation report (تقرير تقييم عقاري) with a stamped figure
+   PICTURE the live estimate drawn large on a price scale, with the three models and market deals marked on it
+   COLOUR Saudi green ground band, sand paper, white panels, terracotta pointer
+   TYPE Readex Pro for figures and titles + IBM Plex Sans Arabic for text
+   LAYOUT laptop: form column beside the result report; phone: title, form, result, details */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe4,#0f1a15);--panel:light-dark(#fff,#16241d);--ink:light-dark(#18231d,#ecf1ec);--mut:light-dark(#5d6b62,#9fb0a5);--line:light-dark(#ddd4c2,#2a3b32);--green:light-dark(#0b5d3b,#2fa36b);--deep:#0a4a30;--sand:light-dark(#e8dcc2,#2a3329);--acc:light-dark(#c2410c,#f08a4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding-block:clamp(22px,3vw,40px) clamp(70px,8vw,110px)}
+.top h1{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+.top p{margin:10px 0 0;max-width:62ch;color:#cfe3d7}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:#a9cbb8}
+.top .meta b{color:#fff;font-weight:600}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1>كم يساوي العقار الذي تبحث عنه؟</h1>
+    <p>اختر مواصفات العقار، وسنقدّر سعره بثلاثة نماذج ذكاء اصطناعي تعلّمت من صفقات عقارية حقيقية في المملكة، ثم نعرض لك صفقات حقيقية مشابهة.</p>
+    <div class="meta" id="meta"><span>جاري تحميل النموذج والبيانات…</span></div>
+  </div>
+</header>
+
+<style>
+.main{margin-top:clamp(-90px,-7vw,-56px);padding-top:0}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,28px)}
+.form h2{font-size:22px;margin-bottom:4px}
+.form .hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+.f{margin-bottom:14px}
+.f label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px;margin-bottom:6px}
+.f label small{font-weight:400;color:var(--mut);font-size:13px}
+select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a968e' stroke-width='2'/%3E%3C/svg%3E");background-position:14px 50%;background-repeat:no-repeat;padding-left:34px}
+select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btns{display:flex;gap:10px;margin-top:6px}
+button{font:inherit;font-weight:600;border-radius:10px;min-height:46px;padding:0 18px;cursor:pointer;border:1px solid var(--green)}
+.go{flex:1;background:var(--green);color:#fff;font-size:17px}
+.go:hover{filter:brightness(1.08)}
+.reset{background:transparent;color:var(--green)}
+button:disabled{opacity:.5;cursor:wait}
+</style>
+<main class="band main">
+ <div class="wrap grid">
+  <form class="card form" id="form" autocomplete="off">
+    <h2>مواصفات العقار</h2>
+    <p class="hint">كل الخيارات مأخوذة من بيانات الصفقات. اختر المواصفات ثم اضغط «قدّر السعر».</p>
+    <div class="f"><label for="city">المدينة <small id="cityN"></small></label><select id="city" disabled></select></div>
+    <div class="f"><label for="district">الحي <small id="distN"></small></label><select id="district" disabled></select></div>
+    <div class="f"><label for="ptype">نوع العقار</label><select id="ptype" disabled></select></div>
+    <div class="f"><label for="pclass">تصنيف العقار</label><select id="pclass" disabled></select></div>
+    <div class="f"><label for="space">المساحة (م²) <small id="spaceN"></small></label><select id="space" disabled></select></div>
+    <div class="btns"><button class="go" id="go" type="submit" disabled>قدّر السعر</button><button class="reset" id="reset" type="button" disabled>إعادة ضبط</button></div>
+  </form>
+
+<style>
+.rep{display:grid;gap:18px}
+.res-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.res-h h2{font-size:20px;color:var(--mut);font-weight:500}
+.stamp{font-size:13px;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:2px 12px}
+.fig-n{font-size:clamp(40px,6.4vw,72px);font-weight:700;color:var(--green);margin-top:6px}
+.fig-n span{font-size:.4em;font-weight:500;color:var(--ink);margin-inline-start:6px}
+.desc{color:var(--mut);margin:4px 0 0}
+.range{margin-top:6px;font-size:15px}
+.scale{position:relative;height:120px;margin:8px 0 4px}
+.scale svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.scale text{font:13px "IBM Plex Sans Arabic",Tahoma,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.models{display:grid;gap:10px}
+.m{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) max-content;gap:12px;align-items:center;font-size:15px}
+.m .bar{height:12px;background:var(--sand);border-radius:6px;overflow:hidden}
+.m .bar i{display:block;height:100%;background:var(--mut);border-radius:6px;transition:width .5s}
+.m.best .bar i{background:var(--green)}
+.m small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:520px){.m{grid-template-columns:minmax(0,1fr) max-content}.m .bar{grid-column:1/-1;order:3}}
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.mk div{border-top:2px solid var(--line);padding-top:8px}
+.mk b{display:block;font-family:"Readex Pro",Tahoma,sans-serif;font-size:22px}
+.mk span{color:var(--mut);font-size:14px}
+.note{font-size:14px;color:var(--mut);background:var(--sand);border-radius:10px;padding:10px 14px;margin:0}
+.empty{color:var(--mut);padding:56px 12px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty svg{width:72px;height:72px}
+.empty b{color:var(--ink);font-size:18px}
+.rep.stale .fig-n,.rep.stale .desc,.rep.stale .facts{opacity:.4}
+.stale-msg{display:none}
+.rep.stale .stale-msg{display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin:0}
+.facts div{border-top:2px solid var(--line);padding-top:8px}
+.facts dt{color:var(--mut);font-size:14px}
+.facts dd{margin:0;font-family:"Readex Pro",Tahoma,sans-serif;font-size:22px}
+</style>
+  <section class="card rep" id="report" aria-live="polite">
+    <div class="empty" id="empty">جاري تحميل النماذج…</div>
+  </section>
+ </div>
+</main>
+
+<style>
+.sec h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.sec .lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:end}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.imp .m{grid-template-columns:minmax(0,8em) minmax(0,1fr) max-content}
+.imp .m .bar i{background:var(--green)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:start}.stack td::before{content:attr(data-l);color:var(--mut)}}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band sec" style="padding-top:0">
+ <div class="wrap">
+  <div class="card">
+    <h2 id="compH">صفقات مشابهة من البيانات</h2>
+    <p class="lead" id="compLead">ستظهر هنا أقرب الصفقات الحقيقية إلى مواصفاتك.</p>
+    <div class="scroll"><table id="compT" class="stack"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" style="padding-top:0">
+ <div class="wrap two">
+  <div class="card">
+    <h2>دقة النماذج على بيانات لم ترها</h2>
+    <p class="lead">اختبرنا كل نموذج على 20٪ من الصفقات لم يرها أثناء التدريب. السعر الذي يظهر لك هو متوسط الغابة العشوائية والشبكة العصبية لأنه الأدق، ثم أعدنا تدريب النماذج على كل الصفقات.</p>
+    <div class="scroll"><table id="metT"></table></div>
+  </div>
+  <div class="card imp">
+    <h2>ما الذي يحدد السعر؟</h2>
+    <p class="lead">أهمية كل خاصية في قرارات الغابة العشوائية، من صفقات العامين معًا.</p>
+    <div class="models" id="impL"></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">مشروع «التنبؤ بأسعار العقارات باستخدام الذكاء الاصطناعي». البيانات: صفقات عقارية سعودية للربع الأول من 2022 و2023. التقديرات استرشادية وليست تقييمًا رسميًا.</div>
+</footer>
+
+<script src="predict.js"></script>
+<script src="model.js"></script>
+<script>
+{
+const M = window.MODEL, P = window.Predictor;
+if (!M || !P) { document.getElementById("empty").textContent = "تعذّر تحميل ملفات النموذج. تأكد أن model.js و predict.js بجانب index.html."; throw new Error("model files missing"); }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = new Intl.NumberFormat("ar-SA-u-nu-latn", {maximumFractionDigits: 0});
+const fmt = v => nf.format(Math.round(v));
+const short = v => v >= 1e6 ? (v/1e6).toFixed(v >= 1e7 ? 0 : 2).replace(/\.?0+$/,"") + " مليون" : v >= 1e3 ? Math.round(v/1e3) + " ألف" : fmt(v);
+const V = M.vocab, C = M.cols, N = C.p.length;
+
+
+const counts = k => { const a = new Array(V[k].length).fill(0); C[{city:"c",property_type:"t",property_classification:"k"}[k]].forEach(i => a[i]++); return a; };
+const cityCount = counts("city"), typeCount = counts("property_type");
+const opt = (v, t, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(t)}</option>`;
+
+$("meta").innerHTML = `<span><b>${fmt(N)}</b> صفقة</span><span><b>${V.city.length}</b> مدينة</span><span><b>${V.district.length}</b> حيًا</span><span><b>${V.property_type.length}</b> أنواع عقار</span><span>الفترة: <b>2022 – 2023</b></span>`;
+
+// المدن مرتبة حسب عدد الصفقات
+$("city").innerHTML = V.city.map((c, i) => [c, i]).sort((a, b) => cityCount[b[1]] - cityCount[a[1]]).map(([c, i]) => opt(i, c, i === 0)).join("");
+$("ptype").innerHTML = V.property_type.map((t, i) => opt(i, `${t} (${fmt(typeCount[i])})`, i === 0)).join("");
+
+function fillDistricts() {
+  const c = +$("city").value, ds = M.cityDistricts[c] || [];
+  const withN = ds.map(d => [d, M.cityDistrictCounts[c + "_" + d] || 0]).sort((a, b) => b[1] - a[1]);
+  $("district").innerHTML = withN.map(([d, n]) => opt(d, `${V.district[d]} (${fmt(n)})`)).join("");
+  $("cityN").textContent = fmt(cityCount[c]) + " صفقة";
+  $("distN").textContent = ds.length + " حي";
+}
+function fillClasses() {
+  const t = +$("ptype").value, ks = M.typeClasses[t] || [], cur = +$("pclass").value;
+  $("pclass").innerHTML = ks.map(k => opt(k, V.property_classification[k], k === cur)).join("");
+  fillSpace();
+}
+// خيارات المساحة: من أصغر مساحة إلى أكبر مساحة لهذا النوع في البيانات
+function spaceSteps(lo, hi) {
+  const bands = [[100, 5], [1000, 25], [5000, 100], [20000, 500], [100000, 2500], [Infinity, 10000]];
+  const out = [Math.round(lo * 100) / 100];
+  let v = 0;
+  for (const [to, step] of bands) {
+    v = Math.max(v, Math.ceil(out[out.length - 1] / step) * step);
+    while (v < Math.min(to, hi)) { if (v > out[out.length - 1]) out.push(v); v += step; }
+  }
+  if (hi > out[out.length - 1]) out.push(Math.round(hi * 100) / 100);
+  return out;
+}
+function fillSpace() {
+  const t = +$("ptype").value, [lo, hi] = M.typeSpace[t], cur = +$("space").value || 600;
+  const steps = spaceSteps(lo, hi);
+  let best = steps.reduce((a, b) => Math.abs(b - cur) < Math.abs(a - cur) ? b : a, steps[0]);
+  $("space").innerHTML = steps.map(s => opt(s, fmt(s) === String(s) ? fmt(s) + " م²" : s.toLocaleString("en-US") + " م²", s === best)).join("");
+  $("spaceN").textContent = `من ${fmt(lo)} إلى ${fmt(hi)}`;
+}
+$("city").onchange = () => { fillDistricts(); stale(); };
+$("ptype").onchange = () => { fillClasses(); stale(); };
+["district", "pclass", "space"].forEach(id => $(id).addEventListener("change", stale));
+$("form").onsubmit = e => { e.preventDefault(); run(); };
+$("reset").onclick = () => { $("city").selectedIndex = 0; $("ptype").selectedIndex = 0; $("space").value = ""; init(); };
+
+const EMPTY = `<div class="empty" id="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 34 36 12l26 22v26H10z" fill="var(--sand)"/><path d="M10 34 36 12l26 22" fill="none" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/><rect x="30" y="42" width="12" height="18" fill="var(--green)"/></svg><b>السعر المتوقع سيظهر هنا</b><span>اختر مواصفات العقار ثم اضغط «قدّر السعر».</span></div>`;
+function stale() { const rep = $("report"); if (rep.querySelector(".fig-n")) rep.classList.add("stale"); }
+
+// الصفقات المشابهة: نبدأ بالأدق ثم نوسّع البحث إذا كانت الصفقات قليلة
+function comparables(x) {
+  const levels = [
+    ["نفس المدينة والحي والنوع والتصنيف", i => C.c[i] === x.city && C.d[i] === x.district && C.t[i] === x.property_type && C.k[i] === x.property_classification],
+    ["نفس المدينة والحي والنوع", i => C.c[i] === x.city && C.d[i] === x.district && C.t[i] === x.property_type],
+    ["نفس المدينة والنوع والتصنيف", i => C.c[i] === x.city && C.t[i] === x.property_type && C.k[i] === x.property_classification],
+    ["نفس المدينة والنوع", i => C.c[i] === x.city && C.t[i] === x.property_type],
+    ["نفس نوع العقار في كل المدن", i => C.t[i] === x.property_type]
+  ];
+  for (const [label, f] of levels) {
+    const ids = [];
+    for (let i = 0; i < N; i++) if (f(i)) ids.push(i);
+    if (ids.length >= 5) {
+      const near = ids.sort((a, b) => Math.abs(Math.log(C.s[a] / x.space)) - Math.abs(Math.log(C.s[b] / x.space))).slice(0, 8);
+      return {label, n: ids.length, near};
+    }
+  }
+  return null;
+}
+
+function run() {
+  const x = {city: +$("city").value, district: +$("district").value, property_type: +$("ptype").value,
+    property_classification: +$("pclass").value, space: +$("space").value};
+  const price = P.predict(M, x).best, comp = comparables(x);
+  const place = `${V.property_type[x.property_type]} ${V.property_classification[x.property_classification]} مساحته ${fmt(x.space)} م² في ${V.district[x.district]}، ${V.city[x.city]}`;
+  const dn = M.cityDistrictCounts[x.city + "_" + x.district] || 0;
+  const rep = $("report");
+  rep.classList.remove("stale");
+  rep.innerHTML = `
+    <div class="res-h"><h2>السعر المتوقع</h2><span class="stamp">تقدير بالذكاء الاصطناعي</span></div>
+    <div><div class="fig-n num">${fmt(price)}<span>ريال</span></div>
+    <p class="desc">${esc(place)}</p></div>
+    <dl class="facts">
+      <div><dt>سعر المتر المتوقع</dt><dd class="num">${fmt(price / x.space)} ريال</dd></div>
+      <div><dt>صفقات في هذا الحي</dt><dd class="num">${fmt(dn)}</dd></div>
+      <div><dt>أساس التقدير</dt><dd class="num">${fmt(N)} صفقة</dd></div>
+    </dl>
+    <p class="note">التقدير مبني على تحليل كل صفقات عامي 2022 و2023 معًا، بدقة R² = ${M.metrics.best.r2.toFixed(2)} على صفقات لم يرها النموذج.${dn < 20 ? ` هذا الحي فيه ${fmt(dn)} صفقة فقط، لذلك قد يكون التقدير أقل دقة.` : ""}</p>
+    <p class="note stale-msg">غيّرت المواصفات. اضغط «قدّر السعر» لتحديث التقدير.</p>`;
+
+  if (comp) {
+    $("compLead").textContent = `أقرب ${comp.near.length} صفقات في المساحة من ${fmt(comp.n)} صفقة (${comp.label}).`;
+    $("compT").innerHTML = `<thead><tr><th>المدينة</th><th>الحي</th><th>النوع</th><th class="n">المساحة م²</th><th class="n">السعر (ريال)</th><th class="n">سعر المتر</th><th class="n">التاريخ</th></tr></thead><tbody>` +
+      comp.near.map(i => `<tr><td data-l="المدينة">${esc(V.city[C.c[i]])}</td><td data-l="الحي">${esc(V.district[C.d[i]])}</td><td data-l="النوع">${esc(V.property_type[C.t[i]])} · ${esc(V.property_classification[C.k[i]])}</td><td data-l="المساحة م²" class="n num">${fmt(C.s[i])}</td><td data-l="السعر (ريال)" class="n num">${fmt(C.p[i])}</td><td data-l="سعر المتر" class="n num">${fmt(C.p[i] / C.s[i])}</td><td data-l="التاريخ" class="n num">${2000 + C.y[i]}/${C.m[i]}/${C.dd[i]}</td></tr>`).join("") + "</tbody>";
+  } else { $("compLead").textContent = "لا توجد صفقات كافية مشابهة لهذه المواصفات."; $("compT").innerHTML = ""; }
+  if (matchMedia("(max-width:860px)").matches) rep.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function init() {
+  fillDistricts(); fillClasses();
+  ["city", "district", "ptype", "pclass", "space", "go", "reset"].forEach(id => $(id).disabled = false);
+  $("report").classList.remove("stale"); $("report").innerHTML = EMPTY;
+  $("compLead").textContent = "ستظهر هنا أقرب الصفقات الحقيقية إلى مواصفاتك بعد الضغط على «قدّر السعر»."; $("compT").innerHTML = "";
+}
+
+// جدول الدقة والأهمية
+const met = M.metrics;
+$("metT").innerHTML = `<thead><tr><th>النموذج</th><th class="n">MAE</th><th class="n">RMSE</th><th class="n">R²</th></tr></thead><tbody>` +
+  [["متوسط الغابة والشبكة", met.best], ["الشبكة العصبية", met.nn], ["الغابة العشوائية", met.rf], ["الانحدار الخطي", met.lr]].filter(r => r[1])
+  .map(([n, m]) => `<tr><td>${n}</td><td class="n num">${fmt(m.mae)}</td><td class="n num">${fmt(m.rmse)}</td><td class="n num">${m.r2.toFixed(3)}</td></tr>`).join("") + "</tbody>";
+const IMPN = {space: "المساحة", city: "المدينة", district: "الحي", property_classification: "التصنيف", property_type: "نوع العقار"};
+const imp = Object.entries(M.rf_importance).sort((a, b) => b[1] - a[1]);
+$("impL").innerHTML = imp.map(([k, v]) => `<div class="m"><div>${IMPN[k]}</div><div class="bar"><i style="width:${(v / imp[0][1] * 100).toFixed(1)}%"></i></div><b class="num">${(v * 100).toFixed(1)}٪</b></div>`).join("");
+
+init();
+}
+</script>
+</body>
+</html>
